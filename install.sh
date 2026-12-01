@@ -5,6 +5,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/khartson/dotfiles/master/install.sh | bash
 #
 # Extra arguments go to `chezmoi init`, e.g. `bash -s -- --branch my-branch`.
+# chezmoi asks for a profile (home/work); set DOTFILES_PROFILE to skip that.
 set -euo pipefail
 
 repo="${DOTFILES_REPO:-khartson}"
@@ -36,4 +37,11 @@ fi
 
 # chezmoi isn't installed yet; mise runs it once here, and the applied mise
 # config then installs it for good.
-mise exec chezmoi@latest -- chezmoi init --apply "$@" "$repo"
+# Under `curl | bash` stdin is the script itself, so give chezmoi the terminal
+# for its profile question. With no terminal (CI, containers) it uses
+# DOTFILES_PROFILE, or defaults to home.
+if [[ ! -t 0 ]] && { : </dev/tty; } 2>/dev/null; then
+    mise exec chezmoi@latest -- chezmoi init --apply "$@" "$repo" </dev/tty
+else
+    mise exec chezmoi@latest -- chezmoi init --apply "$@" "$repo"
+fi

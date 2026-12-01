@@ -1,5 +1,24 @@
 {{- /* Generated into ~/.config/chezmoi/chezmoi.toml by `chezmoi init`. */ -}}
-{{ if eq .chezmoi.os "windows" -}}
+{{- /*
+  profile: "home" or "work". The OS (linux/windows) is detected separately.
+  Asked once on the first init and remembered. Set DOTFILES_PROFILE to skip the
+  question (containers, scripted installs). Change later: chezmoi init --prompt
+*/ -}}
+{{- $profiles := list "home" "work" -}}
+{{- $profile := env "DOTFILES_PROFILE" -}}
+{{- if not $profile -}}
+{{-   if stdinIsATTY -}}
+{{-     $profile = promptChoiceOnce . "profile" "Profile (home = everything, work = config files only)" $profiles "home" -}}
+{{-   else -}}
+{{-     $profile = dig "profile" "home" . -}}
+{{-   end -}}
+{{- end -}}
+{{- if not (has $profile $profiles) -}}
+{{-   fail (printf "unknown profile %q (expected home or work)" $profile) -}}
+{{- end -}}
+[data]
+profile = {{ $profile | quote }}
+{{ if eq .chezmoi.os "windows" }}
 # Run .ps1 scripts with PowerShell 7, not Windows PowerShell 5.1.
 [interpreters.ps1]
 command = "pwsh"

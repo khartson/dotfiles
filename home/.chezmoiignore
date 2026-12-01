@@ -1,10 +1,28 @@
 # Paths here are target paths (relative to ~), not source paths.
-{{ if eq .chezmoi.os "windows" }}
+# Two axes: the OS (detected) and .profile (home/work, chosen at chezmoi init).
+
+{{- if eq .chezmoi.os "windows" }}
 .zshrc
 .tmux.conf
 .chezmoiscripts/linux/**
-{{ else }}
+{{- else }}
 Documents
 Documents/**
 .chezmoiscripts/windows/**
-{{ end }}
+{{- end }}
+
+# One mise tool list per profile: ~/.config/mise/conf.d/<profile>.toml
+{{- range list "home" "work" }}
+{{-   if ne . $.profile }}
+.config/mise/conf.d/{{ . }}.toml
+{{-   end }}
+{{- end }}
+
+{{- if eq .profile "work" }}
+# Work is barebones until things are approved: config files only. No package
+# installs (zsh, mise, git via apt/winget) and no agent config. Approved mise
+# tools go in conf.d/work.toml and install only if mise is already present.
+.chezmoiscripts/*/10-packages*
+.agents
+.agents/**
+{{- end }}

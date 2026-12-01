@@ -1,0 +1,19 @@
+[user]
+    name = Kyle
+{{- if eq .profile "home" }}
+    email = kylehartson@proton.me
+{{- end }}
+
+[core]
+    editor = code --wait
+
+[init]
+    defaultBranch = main
+
+[pull]
+    rebase = true
+
+# Machine-local settings, not in this repo (e.g. your work email on a work
+# machine). git skips this include if the file doesn't exist.
+[include]
+    path = ~/.gitconfig.local
