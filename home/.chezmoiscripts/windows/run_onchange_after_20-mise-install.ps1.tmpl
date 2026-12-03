@@ -1,12 +1,19 @@
-# Re-runs whenever the mise config changes.
+# Re-runs whenever the mise config (shared settings or this profile's tools) changes.
 # config hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+# tools hash:  {{ include (printf "dot_config/mise/conf.d/%s.toml" .profile) | sha256sum }}
 $ErrorActionPreference = 'Stop'
 
 # Pick up mise if winget installed it during this apply.
 $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' +
             [Environment]::GetEnvironmentVariable('Path', 'User')
 
-Write-Host 'Installing tools from mise config...'
+if (-not (Get-Command mise -ErrorAction SilentlyContinue)) {
+    # Expected on the work profile until mise is approved and installed.
+    Write-Host 'mise not installed; skipping tool install.'
+    exit 0
+}
+
+Write-Host 'Installing tools from mise config (profile: {{ .profile }})...'
 # Trust this config (mise blocks untrusted toml by default).
 mise trust (Join-Path $HOME '.config/mise/config.toml')
 if ($LASTEXITCODE -ne 0) { throw 'mise trust failed' }

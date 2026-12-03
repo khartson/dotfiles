@@ -1,5 +1,6 @@
-{{ if ne .chezmoi.os "windows" -}}
+{{ if and (ne .chezmoi.os "windows") (eq .profile "home") -}}
 # oh-my-zsh and its fast-syntax-highlighting plugin, refreshed weekly on apply.
+# Home only: work stays barebones (.zshrc works without them).
 [".oh-my-zsh"]
 type = "archive"
 url = "https://github.com/ohmyzsh/ohmyzsh/archive/master.tar.gz"

@@ -1,0 +1,16 @@
+# Tools for the home profile (Linux laptops, Proxmox SSH boxes, devcontainers,
+# Windows). Add a line here, then `chezmoi apply`. Update all: mise upgrade
+
+[tools]
+node = "24"
+python = "3.13"
+ruby = "3.3"
+
+kubectl = "latest"
+helm = "latest"
+argocd = "latest"
+talos = "latest"
+terraform = "latest"
+starship = "latest"
+chezmoi = "latest"
+"npm:@sentry/dotagents" = "latest"

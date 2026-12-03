@@ -1,0 +1,4 @@
+# Tools for the work profile. Deliberately empty: add a tool only once it is
+# approved. Nothing installs unless mise itself is installed (and approved).
+
+[tools]

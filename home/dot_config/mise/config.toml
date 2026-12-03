@@ -1,20 +1,7 @@
-# Single toolchain for Linux laptops, Proxmox SSH boxes, devcontainers, and
-# Windows (pwsh). chezmoi re-runs `mise install` whenever this file changes.
-# Update:  mise upgrade
-
-[tools]
-node = "24"
-python = "3.13"
-ruby = "3.3"
-
-kubectl = "latest"
-helm = "latest"
-argocd = "latest"
-talos = "latest"
-terraform = "latest"
-starship = "latest"
-chezmoi = "latest"
-"npm:@sentry/dotagents" = "latest"
+# Shared mise settings for every profile.
+# Tools are NOT listed here: they live in conf.d/<profile>.toml (home.toml or
+# work.toml), and chezmoi deploys only the current profile's file.
+# chezmoi re-runs `mise install` whenever any of these files change.
 
 [settings]
 experimental = true

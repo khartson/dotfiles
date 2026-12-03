@@ -5,6 +5,7 @@
 #   irm https://raw.githubusercontent.com/khartson/dotfiles/master/install.ps1 | iex
 #
 # Set $env:DOTFILES_BRANCH to apply a branch other than the default.
+# chezmoi asks for a profile (home/work); set $env:DOTFILES_PROFILE to skip that.
 $ErrorActionPreference = 'Stop'
 
 $repo = if ($env:DOTFILES_REPO) { $env:DOTFILES_REPO } else { 'khartson' }

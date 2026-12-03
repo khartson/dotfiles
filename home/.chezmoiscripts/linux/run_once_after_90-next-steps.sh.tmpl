@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo
+echo "Dotfiles applied (profile: {{ .profile }})."
+{{- if eq .profile "home" }}
+echo "mise tools are installed. New shells pick up mise via .zshrc (eval \"\$(mise activate zsh)\")."
+echo "Update later with: chezmoi update && mise upgrade"
+echo "Agent config is applied, but skills are not installed. On a machine where you use them: dotagents install"
+if [[ "${SHELL:-}" != *zsh ]]; then
+    echo "Your default shell is not zsh yet. Set it with: chsh -s \$(which zsh)"
+    echo "(then start a new terminal so mise/starship activate)"
+fi
+{{- else }}
+echo "Work profile: config files only. Nothing was installed."
+echo "Put your work email in ~/.gitconfig.local:  git config --file ~/.gitconfig.local user.email you@company.com"
+echo "Once a tool is approved, add it to ~/.config/mise/conf.d/work.toml (in the dotfiles repo) and run chezmoi apply."
+{{- end }}

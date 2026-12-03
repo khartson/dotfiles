@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
-# Re-runs whenever the mise config changes.
+# Re-runs whenever the mise config (shared settings or this profile's tools) changes.
 # config hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+# tools hash:  {{ include (printf "dot_config/mise/conf.d/%s.toml" .profile) | sha256sum }}
 set -euo pipefail
 
 export PATH="${HOME}/.local/bin:${PATH}"
-echo "Installing tools from mise config..."
+if ! command -v mise >/dev/null 2>&1; then
+    # Expected on the work profile until mise is approved and installed.
+    echo "mise not installed; skipping tool install."
+    exit 0
+fi
+echo "Installing tools from mise config (profile: {{ .profile }})..."
 # Trust this config (mise blocks untrusted toml by default).
 mise trust "${HOME}/.config/mise/config.toml"
 mise install
