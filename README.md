@@ -7,6 +7,9 @@ Cross platform for Linux/Windows, managed with [chezmoi](https://www.chezmoi.io/
 ## Installation/Initialization 
 
 
+> [!warning] `tar` `gzip` `xz` `unzip` `git` `curl` are requisite if running on a minimal image 
+
+
 Linux (needs `curl`, plus `git` or `sudo apt-get`):
 
 ```bash
