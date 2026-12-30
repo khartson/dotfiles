@@ -608,6 +608,8 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
+    Mod+Space hotkey-overlay-title="App launcher" { spawn "dms" "ipc" "call" "spotlight" "toggle"; } 
+
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
@@ -630,3 +632,6 @@ binds {
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
 }
+
+include optional=true "dms/colors.kdl"
+include optional=true "dms/binds.kdl"
